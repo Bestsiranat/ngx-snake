@@ -25,6 +25,9 @@ export class AppComponent {
   public gameStarted = false;
   public newBestScore = false;
   public best_score = this.bestScoreService.retrieve();
+  public islandMode: 'compact' | 'pulse' | 'expanded' = 'compact';
+  public islandMessage = '';
+  private islandTimer: any;
 
   private snake = {
     direction: CONTROLS.LEFT,
@@ -205,6 +208,29 @@ export class AppComponent {
 
     if (this.score % 5 === 0) {
       this.interval -= 15;
+      this.showIsland('pulse', 'Speed up!', 1200);
+    } else {
+      this.showIsland('pulse', '+1', 700);
+    }
+  }
+
+  showIsland(mode: 'compact' | 'pulse' | 'expanded', message = '', duration = 0): void {
+    clearTimeout(this.islandTimer);
+    this.islandMode = mode;
+    this.islandMessage = message;
+
+    if (duration > 0) {
+      this.islandTimer = setTimeout(() => {
+        this.islandMode = 'compact';
+      }, duration);
+    }
+  }
+
+  toggleIsland(): void {
+    if (this.islandMode === 'expanded') {
+      this.showIsland('compact');
+    } else {
+      this.showIsland('expanded', this.gameStarted ? GAME_MODES[this.default_mode] : 'ngx-Snake', 3000);
     }
   }
 
@@ -218,6 +244,8 @@ export class AppComponent {
       this.best_score = this.score;
       this.newBestScore = true;
     }
+
+    this.showIsland('expanded', this.newBestScore ? 'New Best Score!' : 'Game Over', 2500);
 
     setTimeout(() => {
       me.isGameOver = false;
@@ -271,6 +299,7 @@ export class AppComponent {
       } while (j++ < 9);
     }
 
+    this.showIsland('pulse', GAME_MODES[this.default_mode], 1200);
     this.resetFruit();
     this.updatePositions();
   }

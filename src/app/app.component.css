@@ -129,3 +129,97 @@
     }
   }
 }
+/* Dynamic Island (iPhone-style pill). Shown on phone-sized screens only. */
+.dynamic-island {
+  display: none;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 126px;
+  height: 37px;
+  border-radius: 20px;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: width .35s cubic-bezier(.2, 1.2, .4, 1), height .35s cubic-bezier(.2, 1.2, .4, 1), border-radius .35s;
+}
+
+.dynamic-island.is-pulse {
+  width: 170px;
+}
+
+.dynamic-island.is-expanded {
+  width: 300px;
+  height: 76px;
+  border-radius: 38px;
+}
+
+.island-compact,
+.island-expanded {
+  height: 100%;
+  display: flex;
+  padding: 0 14px;
+  box-sizing: border-box;
+  animation: island-fade .3s ease;
+}
+
+.island-compact {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.island-expanded {
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.island-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.island-dot-live {
+  background: #C8F7C5;
+  box-shadow: 0 0 8px #C8F7C5;
+}
+
+.island-text {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.island-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.island-detail {
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+@keyframes island-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .dynamic-island {
+    display: block;
+  }
+  .game-container {
+    margin-top: calc(env(safe-area-inset-top, 0px) + 56px);
+  }
+}

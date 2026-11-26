@@ -1,3 +1,13 @@
+<div class="dynamic-island" [ngClass]="'is-' + islandMode" (click)="toggleIsland()">
+  <div class="island-compact" *ngIf="islandMode !== 'expanded'">
+    <span class="island-dot" [ngClass]="{'island-dot-live': gameStarted}"></span>
+    <span class="island-text">{{islandMode === 'pulse' ? islandMessage : (gameStarted ? score : 'Snake')}}</span>
+  </div>
+  <div class="island-expanded" *ngIf="islandMode === 'expanded'">
+    <span class="island-title">{{islandMessage}}</span>
+    <span class="island-detail">Score {{score}} · Best {{best_score}}</span>
+  </div>
+</div>
 <div class="game-container">
   <div class="game-header">
     <h3 class="logo">ngx-Snake</h3>
